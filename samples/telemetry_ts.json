@@ -1,0 +1,81 @@
+[
+  {
+    "ts": "2026-06-05T14:22:17.412Z",
+    "asset": { "id": "WELD-A12", "line": "BIW-L3", "type": "welding_robot" },
+    "metrics": {
+      "spindle_temp_c": 62.4,
+      "vibration_axis2_mm_s": 4.8,
+      "current_a": 18.2,
+      "errorCode": null
+    }
+  },
+  {
+    "ts": "2026-06-05T14:22:12.408Z",
+    "asset": { "id": "WELD-A12", "line": "BIW-L3", "type": "welding_robot" },
+    "metrics": {
+      "spindle_temp_c": 62.3,
+      "vibration_axis2_mm_s": 4.79,
+      "current_a": 18.1,
+      "errorCode": null
+    }
+  },
+  {
+    "ts": "2026-06-05T14:22:14.001Z",
+    "asset": { "id": "PAINT-B2", "line": "PAINT-L1", "type": "paint_booth" },
+    "metrics": {
+      "inlet_temp_c": 19.2,
+      "setpoint_temp_c": 23.0,
+      "humidity_pct": 64.1,
+      "airflow_cmh": 47800
+    }
+  },
+  {
+    "ts": "2026-06-05T14:21:54.998Z",
+    "asset": { "id": "CONV-C3", "line": "BIW-L3", "type": "conveyor" },
+    "metrics": {
+      "motor_current_a": 38.7,
+      "speed_m_min": 12.0,
+      "drive_temp_c": 70.9,
+      "errorCode": null
+    }
+  },
+  {
+    "ts": "2026-06-05T14:21:55.503Z",
+    "asset": { "id": "CONV-C3", "line": "BIW-L3", "type": "conveyor" },
+    "metrics": {
+      "motor_current_a": 0.0,
+      "speed_m_min": 0.0,
+      "drive_temp_c": 71.2,
+      "errorCode": "E-OL-201"
+    }
+  },
+  {
+    "ts": "2026-06-05T14:22:16.221Z",
+    "asset": { "id": "CNC-M07", "line": "MACH-L2", "type": "cnc" },
+    "metrics": {
+      "spindle_load_pct": 71.2,
+      "spindle_temp_c": 54.0,
+      "acoustic_index": 0.66,
+      "tool_minutes_run": 412
+    }
+  },
+  {
+    "ts": "2026-06-05T14:22:13.110Z",
+    "asset": { "id": "AGV-12", "line": "LOGISTICS", "type": "agv" },
+    "metrics": {
+      "battery_pct": 64,
+      "battery_efficiency_idx": 0.872,
+      "speed_m_s": 1.4,
+      "payload_kg": 220
+    }
+  },
+  {
+    "ts": "2026-06-05T14:22:18.011Z",
+    "asset": { "id": "INSP-S5", "line": "FA-L1", "type": "inspection_station" },
+    "metrics": {
+      "inspections_15m": 47,
+      "defect_rate_15m": 0.064,
+      "lighting_lux": 1180
+    }
+  }
+]

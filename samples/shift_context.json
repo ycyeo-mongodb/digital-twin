@@ -1,0 +1,22 @@
+[
+  {
+    "_id": "shift-blackboard-paint-b2",
+    "shift": "any",
+    "scope": "line:PAINT-L1",
+    "text": "PaintBooth-2 is in reduced-throughput mode until the humidity handler PM completes (est. 22:00 tonight). Route non-critical vehicles to PaintBooth-1 where possible.",
+    "createdBy": "Shift Lead — Maya",
+    "createdAt": "2026-06-05T06:30:00Z",
+    "expiresAt": "2030-12-31T23:59:59Z",
+    "source": "seeded"
+  },
+  {
+    "_id": "shift-blackboard-agv-priority",
+    "shift": "any",
+    "scope": "plant",
+    "text": "AGV-12 is designated the bearing-kit runner today. All other AGV requests yield to any critical WELD-* pre-stage delivery when it fires.",
+    "createdBy": "Logistics Lead",
+    "createdAt": "2026-06-05T05:45:00Z",
+    "expiresAt": "2030-12-31T23:59:59Z",
+    "source": "seeded"
+  }
+]

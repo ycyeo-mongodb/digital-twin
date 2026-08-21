@@ -1,0 +1,266 @@
+[
+  {
+    "_id": "WELD-A12",
+    "type": "welding_robot",
+    "model": "FANUC R-2000iC/210L",
+    "line": "BIW-L3",
+    "station": "ST-040",
+    "location": { "x": 142.5, "y": 88.1, "bay": "B2" },
+    "installedAt": "2021-06-14",
+    "currentState": {
+      "status": "running",
+      "mode": "auto",
+      "lastTelemetryAt": "2026-06-05T14:22:17Z",
+      "metrics": {
+        "spindle_temp_c": 62.4,
+        "vibration_axis2_mm_s": 4.8,
+        "current_a": 18.2,
+        "cycles_today": 1187,
+        "weld_quality_index": 0.972
+      }
+    },
+    "predictedRisk": {
+      "score": 0.78,
+      "label": "high",
+      "topFactor": "axis2_vibration_drift",
+      "predictedFailureWindow": { "hoursMin": 48, "hoursMax": 96 },
+      "modelVersion": "vib-rul-2026.05",
+      "scoredAt": "2026-06-05T14:20:00Z"
+    },
+    "recommendedAction": {
+      "action": "replace_axis2_bearing_kit",
+      "partNumber": "FANUC-BRG-A2-9921",
+      "estDowntimeMin": 45,
+      "suggestedWindow": "2026-06-07T22:00:00Z",
+      "confidence": 0.86,
+      "evidence": [
+        { "type": "incident", "id": "INC-2025-03-14-A07" },
+        { "type": "manual",   "id": "MAN-FANUC-R2000-CH7", "section": "7.4.2" }
+      ]
+    },
+    "production": {
+      "currentBatch": "BATCH-EV5-20260605-S2",
+      "currentVin": "1NS4EV5A0RP012347"
+    },
+    "maintenance": {
+      "lastPmAt": "2026-05-12",
+      "nextPmDue": "2026-07-12",
+      "openWorkOrders": []
+    },
+    "tags": ["body-in-white", "critical-path"]
+  },
+  {
+    "_id": "PAINT-B2",
+    "type": "paint_booth",
+    "model": "Dürr EcoPaint RP",
+    "line": "PAINT-L1",
+    "station": "PB-002",
+    "location": { "x": 64.0, "y": 210.5, "bay": "P1" },
+    "installedAt": "2020-02-09",
+    "currentState": {
+      "status": "running",
+      "mode": "auto",
+      "lastTelemetryAt": "2026-06-05T14:22:14Z",
+      "metrics": {
+        "inlet_temp_c": 19.2,
+        "setpoint_temp_c": 23.0,
+        "humidity_pct": 64.1,
+        "airflow_cmh": 47800,
+        "fluid_pressure_kpa": 285,
+        "energy_kwh_15m": 142.7,
+        "defect_rate_15m": 0.041
+      }
+    },
+    "predictedRisk": {
+      "score": 0.62,
+      "label": "medium",
+      "topFactor": "inlet_temperature_drift",
+      "predictedFailureWindow": { "hoursMin": 8, "hoursMax": 24 },
+      "modelVersion": "paint-defect-2026.04",
+      "scoredAt": "2026-06-05T14:20:00Z"
+    },
+    "recommendedAction": {
+      "action": "adjust_inlet_temp_setpoint",
+      "deltaCelsius": 3.8,
+      "estDowntimeMin": 0,
+      "suggestedWindow": "now",
+      "confidence": 0.74,
+      "evidence": [
+        { "type": "sop",     "id": "SOP-PAINT-09", "section": "Booth Climate Recovery" },
+        { "type": "incident","id": "INC-2025-11-02-B2" }
+      ],
+      "impactedBatches": ["BATCH-EV5-20260605-S2"]
+    },
+    "production": { "currentBatch": "BATCH-EV5-20260605-S2", "currentVin": "1NS4EV5A0RP012344" },
+    "maintenance": { "lastPmAt": "2026-04-22", "nextPmDue": "2026-07-22", "openWorkOrders": [] },
+    "tags": ["paint", "quality-critical"]
+  },
+  {
+    "_id": "CONV-C3",
+    "type": "conveyor",
+    "model": "Daifuku PowerRoll PR-3",
+    "line": "BIW-L3",
+    "station": "CONV-C3",
+    "location": { "x": 158.2, "y": 95.7, "bay": "B2" },
+    "installedAt": "2019-09-30",
+    "currentState": {
+      "status": "fault",
+      "mode": "manual",
+      "lastTelemetryAt": "2026-06-05T14:21:55Z",
+      "metrics": {
+        "motor_current_a": 0.0,
+        "speed_m_min": 0.0,
+        "tension_n": 0,
+        "drive_temp_c": 71.2,
+        "errorCode": "E-OL-201"
+      }
+    },
+    "predictedRisk": {
+      "score": 0.91,
+      "label": "critical",
+      "topFactor": "motor_overcurrent_trend",
+      "predictedFailureWindow": { "hoursMin": 0, "hoursMax": 1 },
+      "modelVersion": "cur-anom-2026.03",
+      "scoredAt": "2026-06-05T14:20:00Z"
+    },
+    "recommendedAction": {
+      "action": "lubricate_drive_chain_and_reduce_accel_ramp",
+      "estDowntimeMin": 25,
+      "suggestedWindow": "next_break_2026-06-05T18:00Z",
+      "confidence": 0.81,
+      "evidence": [
+        { "type": "incident","id": "INC-2024-08-19-C3" },
+        { "type": "manual",  "id": "MAN-DAIFUKU-PR3",  "section": "5.2" }
+      ]
+    },
+    "production": { "currentBatch": "BATCH-EV5-20260605-S2" },
+    "maintenance": { "lastPmAt": "2025-12-01", "nextPmDue": "2026-06-01", "openWorkOrders": ["WO-77815"] },
+    "tags": ["conveyor", "critical-path", "overdue-pm"]
+  },
+  {
+    "_id": "CNC-M07",
+    "type": "cnc",
+    "model": "DMG MORI NHX 5000",
+    "line": "MACH-L2",
+    "station": "ST-018",
+    "location": { "x": 22.1, "y": 145.3, "bay": "M1" },
+    "installedAt": "2022-11-04",
+    "currentState": {
+      "status": "running",
+      "mode": "auto",
+      "lastTelemetryAt": "2026-06-05T14:22:16Z",
+      "metrics": {
+        "spindle_load_pct": 71.2,
+        "spindle_temp_c": 54.0,
+        "acoustic_index": 0.66,
+        "tool_id": "T-117",
+        "tool_minutes_run": 412,
+        "coolant_pressure_kpa": 330
+      }
+    },
+    "predictedRisk": {
+      "score": 0.55,
+      "label": "medium",
+      "topFactor": "tool_wear_acoustic_signature",
+      "predictedFailureWindow": { "hoursMin": 24, "hoursMax": 72 },
+      "modelVersion": "tool-wear-2026.02",
+      "scoredAt": "2026-06-05T14:20:00Z"
+    },
+    "recommendedAction": {
+      "action": "swap_insert_T117_next_break",
+      "partNumber": "DMG-INSERT-T117",
+      "estDowntimeMin": 10,
+      "suggestedWindow": "next_break_2026-06-05T18:00Z",
+      "confidence": 0.79,
+      "evidence": [
+        { "type": "manual",  "id": "MAN-DMG-NHX5000", "section": "4.1.3" }
+      ]
+    },
+    "production": { "currentBatch": "BATCH-EV5-20260605-S2" },
+    "maintenance": { "lastPmAt": "2026-05-30", "nextPmDue": "2026-08-30", "openWorkOrders": [] },
+    "tags": ["machining"]
+  },
+  {
+    "_id": "AGV-12",
+    "type": "agv",
+    "model": "Mobile Industries MI-9",
+    "line": "LOGISTICS",
+    "station": "ROUTE-A",
+    "location": { "x": 88.4, "y": 132.0, "bay": "L1" },
+    "installedAt": "2023-03-17",
+    "currentState": {
+      "status": "running",
+      "mode": "auto",
+      "lastTelemetryAt": "2026-06-05T14:22:13Z",
+      "metrics": {
+        "battery_pct": 64,
+        "battery_efficiency_idx": 0.872,
+        "speed_m_s": 1.4,
+        "payload_kg": 220,
+        "trips_today": 38
+      }
+    },
+    "predictedRisk": {
+      "score": 0.41,
+      "label": "low",
+      "topFactor": "battery_efficiency_fade",
+      "predictedFailureWindow": { "hoursMin": 168, "hoursMax": 336 },
+      "modelVersion": "agv-batt-2026.01",
+      "scoredAt": "2026-06-05T14:20:00Z"
+    },
+    "recommendedAction": {
+      "action": "schedule_battery_swap_within_7d",
+      "partNumber": "MI9-BATT-A",
+      "estDowntimeMin": 20,
+      "suggestedWindow": "2026-06-09T22:00:00Z",
+      "confidence": 0.7,
+      "evidence": [
+        { "type": "sop", "id": "SOP-AGV-04", "section": "Battery Swap Procedure" }
+      ]
+    },
+    "production": null,
+    "maintenance": { "lastPmAt": "2026-04-10", "nextPmDue": "2026-07-10", "openWorkOrders": [] },
+    "tags": ["logistics", "agv"]
+  },
+  {
+    "_id": "INSP-S5",
+    "type": "inspection_station",
+    "model": "Cognex In-Sight L38",
+    "line": "FA-L1",
+    "station": "ST-095",
+    "location": { "x": 201.0, "y": 60.4, "bay": "F1" },
+    "installedAt": "2022-07-25",
+    "currentState": {
+      "status": "running",
+      "mode": "auto",
+      "lastTelemetryAt": "2026-06-05T14:22:18Z",
+      "metrics": {
+        "inspections_15m": 47,
+        "defect_rate_15m": 0.064,
+        "top_defect": "orange_peel_left_rear_quarter",
+        "lighting_lux": 1180
+      }
+    },
+    "predictedRisk": {
+      "score": 0.69,
+      "label": "high",
+      "topFactor": "defect_rate_uptick_correlated_PAINT-B2",
+      "predictedFailureWindow": { "hoursMin": 0, "hoursMax": 4 },
+      "modelVersion": "qual-trace-2026.03",
+      "scoredAt": "2026-06-05T14:20:00Z"
+    },
+    "recommendedAction": {
+      "action": "trace_upstream_paint_booth_2_and_adjust",
+      "estDowntimeMin": 0,
+      "suggestedWindow": "now",
+      "confidence": 0.82,
+      "evidence": [
+        { "type": "incident", "id": "INC-2025-11-02-B2" }
+      ],
+      "impactedBatches": ["BATCH-EV5-20260605-S2"]
+    },
+    "production": { "currentBatch": "BATCH-EV5-20260605-S2" },
+    "maintenance": { "lastPmAt": "2026-05-20", "nextPmDue": "2026-08-20", "openWorkOrders": [] },
+    "tags": ["quality", "final-assembly"]
+  }
+]

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Leafy Digital Twin — Smart Factory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 36 36" width="22" height="22" aria-hidden="true">
+        <path d="M18 3C10 3 6 8 6 14c0 8 12 19 12 19s12-11 12-19c0-6-4-11-12-11z" fill="#00ed64" fill-opacity=".25"/>
+        <path d="M18 8c-3.3 0-6 2.7-6 6 0 4.5 6 11 6 11s6-6.5 6-11c0-3.3-2.7-6-6-6z" fill="#00ed64"/>
+      </svg>
+      <div class="brand-text">
+        <div class="brand-title">Leafy Digital Twin</div>
+        <div class="brand-sub">Smart Factory · MongoDB Atlas</div>
+      </div>
+    </div>
+
+    <nav class="kpis" id="kpis" aria-label="Plant KPIs">
+      <div class="kpi"><div class="kpi-value" id="kpi-assets">—</div><div class="kpi-label">Assets</div></div>
+      <div class="kpi"><div class="kpi-value kpi-critical" id="kpi-critical">—</div><div class="kpi-label">Critical</div></div>
+      <div class="kpi"><div class="kpi-value kpi-high" id="kpi-high">—</div><div class="kpi-label">High</div></div>
+      <div class="kpi"><div class="kpi-value" id="kpi-events">—</div><div class="kpi-label">Open events</div></div>
+      <div class="kpi"><div class="kpi-value kpi-rate" id="kpi-rate">0</div><div class="kpi-label">Writes / sec</div></div>
+    </nav>
+
+    <div class="status" id="sse-status">
+      <span class="dot" id="sse-dot"></span>
+      <span class="status-text" id="sse-text">connecting…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="scene-wrap">
+      <div id="three-canvas" class="three-canvas"></div>
+
+      <div class="legend">
+        <span class="legend-title">Risk</span>
+        <span class="legend-item"><span class="swatch swatch-low"></span>low</span>
+        <span class="legend-item"><span class="swatch swatch-medium"></span>medium</span>
+        <span class="legend-item"><span class="swatch swatch-high"></span>high</span>
+        <span class="legend-item"><span class="swatch swatch-critical"></span>critical</span>
+      </div>
+
+      <div class="hint">drag to orbit · scroll to zoom · click an asset</div>
+
+      <div class="sim-hud" id="sim-hud">
+        <div class="sim-head">
+          <div>
+            <div class="sim-eyebrow">Simulation</div>
+            <div class="sim-title" id="sim-title">Idle</div>
+          </div>
+          <button class="btn btn-primary sim-btn" id="sim-toggle">Start simulation</button>
+        </div>
+        <div class="sim-stats" id="sim-stats">
+          <div class="sim-stat"><span class="sim-stat-label">Interval</span><span class="sim-stat-value"><span id="sim-interval">1.0</span> ms</span></div>
+          <div class="sim-stat"><span class="sim-stat-label">Writes</span><span class="sim-stat-value" id="sim-writes">0</span></div>
+          <div class="sim-stat"><span class="sim-stat-label">Rate</span><span class="sim-stat-value"><span id="sim-rate">0</span> /s</span></div>
+          <div class="sim-stat"><span class="sim-stat-label">Elapsed</span><span class="sim-stat-value"><span id="sim-elapsed">0</span> s</span></div>
+        </div>
+        <div class="sim-tagline">streaming directly to <code>telemetry_ts</code> on MongoDB Atlas</div>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <div class="panel-header" id="panel-header">
+        <div>
+          <div class="muted small" id="panel-eyebrow">Risk inbox</div>
+          <div class="panel-title" id="panel-title">Top at-risk assets</div>
+          <div class="muted small" id="panel-sub">Updated live from MongoDB Atlas</div>
+        </div>
+        <button class="ghost-btn" id="panel-close" title="Back to risk inbox" style="display:none;">×</button>
+      </div>
+
+      <div class="panel-body" id="panel-body">
+        <!-- populated by app.js: Risk Inbox by default, twin detail when selected -->
+      </div>
+
+      <div class="chat-wrap" id="chat-wrap">
+        <div class="chat-head">
+          <span class="chat-title">Factory copilot</span>
+          <span class="chat-model" id="chat-model">Claude Sonnet 4.5 · Bedrock</span>
+          <button class="chat-expand-btn" id="chat-expand-btn" title="Expand chat to half screen">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          </button>
+        </div>
+        <div class="chat-log" id="chat-log">
+          <div class="chat-bubble bot">
+            Ask me anything about the plant. Try a suggestion below.
+          </div>
+        </div>
+        <form class="chat-form" id="chat-form">
+          <input id="chat-input" autocomplete="off" placeholder="Ask the factory…" />
+          <button type="submit" id="chat-send">Send</button>
+        </form>
+        <div class="chat-suggestions">
+          <button class="chip" data-q="Diagnose WELD-A12 - what is going wrong and what should we do?">Diagnose WELD-A12</button>
+          <button class="chip" data-q="Which assets are most likely to fail in the next 7 days?">Top failures next 7d</button>
+          <button class="chip" data-q="Look up the FANUC bearing swap procedure and the part number.">Bearing swap procedure</button>
+          <button class="chip" data-q="Is there already an open work order on WELD-A12?">Any WO on WELD-A12?</button>
+          <button class="chip" data-q="Why is Line BIW-L3 running below target throughput?">Why is BIW-L3 slow?</button>
+          <button class="chip" data-q="What is our predicted unplanned downtime cost this week?">Downtime $ this week</button>
+        </div>
+      </div>
+
+      <div class="memory-drawer collapsed" id="memory-drawer">
+        <div class="memory-drawer-head" id="memory-drawer-head">
+          <span>Memory browser · MongoDB Atlas</span>
+          <span class="drawer-counts" id="memory-drawer-counts"></span>
+        </div>
+        <div class="memory-drawer-tabs" id="memory-drawer-tabs">
+          <button class="mem-tab active" data-tab="chat_sessions">Sessions</button>
+          <button class="mem-tab" data-tab="semantic_cache">Cache</button>
+          <button class="mem-tab" data-tab="memories">Episodic</button>
+          <button class="mem-tab" data-tab="procedures">Procedural</button>
+          <button class="mem-tab" data-tab="shift_context">Shift · shared ST</button>
+          <button class="mem-tab" data-tab="team_memory">Team · shared LT</button>
+        </div>
+        <div class="memory-drawer-body" id="memory-drawer-body">
+          <div class="mem-empty">Open the drawer to load memory snapshot.</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Container for AI-created work-order toasts -->
+  <div class="ai-toast-container" id="ai-toast-container" aria-live="polite"></div>
+
+  <!-- MongoDB Live Query Dissector (floating action button + modal) -->
+  <button class="mongo-fab" id="mongo-fab" title="Open MongoDB Live Query Dissector">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 2c0 4-4 6-4 12s4 8 4 8 4-2 4-8-4-8-4-12z" fill="#001E2B"/>
+      <circle cx="12" cy="20" r="1.4" fill="#001E2B"/>
+    </svg>
+    <span class="mongo-fab-label">Live Query Dissector</span>
+    <span class="mongo-fab-rate" id="mongo-fab-rate">0/s</span>
+  </button>
+
+  <div class="modal-scrim" id="mongo-modal-scrim"></div>
+  <div class="mongo-modal" id="mongo-modal" role="dialog" aria-labelledby="mongo-modal-title">
+    <div class="mongo-modal-head">
+      <div>
+        <div class="mongo-modal-eyebrow">Atlas · Digital Twin cluster</div>
+        <div class="mongo-modal-title" id="mongo-modal-title">MongoDB Live Query Dissector</div>
+      </div>
+      <div class="mongo-modal-actions">
+        <button class="mongo-modal-btn ghost" id="mongo-modal-clear" title="Clear buffer">Clear</button>
+        <button class="mongo-modal-btn ghost" id="mongo-modal-pause">Pause</button>
+        <button class="mongo-modal-close" id="mongo-modal-close" aria-label="Close">&times;</button>
+      </div>
+    </div>
+
+    <div class="mongo-modal-hero">
+      <div class="mongo-hero-title">One operational store · every read + write captured live</div>
+      <div class="mongo-hero-sub">
+        Every command below is a real MongoDB driver call this process fired since startup, captured
+        via the pymongo <code>CommandListener</code>. No JOINs. No ETL. No secondary index store.
+      </div>
+      <div class="mongo-hero-chips">
+        <span class="mongo-hero-chip"><span class="mongo-hero-tick">&#10003;</span> Time-series inserts</span>
+        <span class="mongo-hero-chip"><span class="mongo-hero-tick">&#10003;</span> Change streams</span>
+        <span class="mongo-hero-chip"><span class="mongo-hero-tick">&#10003;</span> $vectorSearch</span>
+        <span class="mongo-hero-chip"><span class="mongo-hero-tick">&#10003;</span> Twin state updates</span>
+      </div>
+    </div>
+
+    <div class="mongo-modal-stats" id="mongo-modal-stats">
+      <div class="mongo-stat">
+        <div class="mongo-stat-value" id="mongo-stat-ops">—</div>
+        <div class="mongo-stat-label">Ops captured</div>
+      </div>
+      <div class="mongo-stat">
+        <div class="mongo-stat-value" id="mongo-stat-rate">—</div>
+        <div class="mongo-stat-label">Ops / sec (5s)</div>
+      </div>
+      <div class="mongo-stat">
+        <div class="mongo-stat-value" id="mongo-stat-docs">—</div>
+        <div class="mongo-stat-label">Docs written total</div>
+      </div>
+      <div class="mongo-stat">
+        <div class="mongo-stat-value" id="mongo-stat-drate">—</div>
+        <div class="mongo-stat-label">Docs / sec (5s)</div>
+      </div>
+    </div>
+
+    <div class="mongo-modal-collections" id="mongo-modal-collections">
+      <span class="mongo-coll-label">Top collections this session:</span>
+      <span class="mongo-coll-chips" id="mongo-coll-chips"></span>
+    </div>
+
+    <div class="mongo-modal-tabs" id="mongo-modal-tabs">
+      <button class="mongo-tab active" id="mongo-tab-live" data-tab="live">Live Queries</button>
+      <button class="mongo-tab" id="mongo-tab-memory" data-tab="memory">
+        Agent Memory <span class="mongo-tab-count" id="mongo-tab-mem-count">0</span>
+      </button>
+    </div>
+
+    <div class="mongo-modal-toolbar" id="mongo-toolbar-live">
+      <label class="mongo-filter">
+        <input type="checkbox" id="mongo-hide-inserts" />
+        <span>Hide bulk inserts (telemetry_ts)</span>
+      </label>
+      <label class="mongo-filter">
+        <input type="checkbox" id="mongo-hide-updates" />
+        <span>Hide twin updates</span>
+      </label>
+      <span class="mongo-live-badge" id="mongo-live-badge">
+        <span class="mongo-live-dot"></span>
+        <span id="mongo-live-text">LIVE</span>
+      </span>
+    </div>
+
+    <div class="mongo-modal-toolbar" id="mongo-toolbar-memory" style="display:none;">
+      <span class="mongo-memory-hint">Sequential trace of every memory tier the copilot checked, in order, per turn.</span>
+      <button class="mongo-modal-btn ghost" id="mongo-memory-clear" title="Clear trace">Clear</button>
+    </div>
+
+    <div class="mongo-modal-body" id="mongo-modal-body">
+      <div class="mongo-empty">Waiting for operations… tap around the app.</div>
+    </div>
+
+    <div class="mongo-modal-body" id="mongo-modal-memory-body" style="display:none;">
+      <div class="mongo-empty">No copilot turns yet — ask the factory copilot a question.</div>
+    </div>
+  </div>
+
+  <script type="module" src="static/app.js"></script>
+</body>
+</html>

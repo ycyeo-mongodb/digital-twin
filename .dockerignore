@@ -1,0 +1,7 @@
+app/.env
+app/venv/
+app/__pycache__/
+app/**/*.pyc
+samples/
+README.md
+demo-flow.md

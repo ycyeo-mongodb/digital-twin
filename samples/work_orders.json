@@ -1,0 +1,32 @@
+[
+  {
+    "_id": "WO-77815",
+    "assetId": "CONV-C3",
+    "type": "corrective",
+    "action": "investigate_overcurrent_trip_E-OL-201",
+    "createdBy": "system:alerting",
+    "createdAt": "2026-06-05T14:22:00Z",
+    "scheduledFor": "2026-06-05T18:00:00Z",
+    "status": "open",
+    "parts": [{ "sku": "DAIFUKU-LUBE-PR", "qty": 1 }],
+    "estDowntimeMin": 25,
+    "technician": "tech.lee",
+    "approvalStatus": "auto_approved",
+    "notes": "Lubricate drive chain and reduce acceleration ramp per MAN-DAIFUKU-PR3 5.2."
+  },
+  {
+    "_id": "WO-77808",
+    "assetId": "PAINT-B2",
+    "type": "process_adjustment",
+    "action": "adjust_inlet_temp_setpoint_+3.8C_and_inspect_damper",
+    "createdBy": "user:supervisor.maya",
+    "createdAt": "2026-06-05T14:30:00Z",
+    "scheduledFor": "2026-06-05T14:35:00Z",
+    "status": "in_progress",
+    "parts": [],
+    "estDowntimeMin": 0,
+    "technician": "tech.park",
+    "approvalStatus": "approved",
+    "notes": "Apply per SOP-PAINT-09. Flag BATCH-EV5-20260605-S2 last 40 VINs for orange-peel inspection."
+  }
+]

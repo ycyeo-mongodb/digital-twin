@@ -1,0 +1,66 @@
+[
+  {
+    "_id": "team-line-priority",
+    "text": "Line BIW-L3 is our high-throughput launch line. Its uptime carries direct customer commitment penalties, so proactive PMs on BIW-L3 assets are always preferred over reactive fixes even at slight scheduling cost.",
+    "scope": "plant",
+    "createdBy": "Plant Director",
+    "createdAt": "2026-01-14T08:00:00Z",
+    "source": "seeded"
+  },
+  {
+    "_id": "team-paint-supplier",
+    "text": "Our current basecoat supplier's viscosity spec is 22.5 +/- 1.5 sec (Zahn cup #2). PaintBooth-2 orange-peel incidents historically trace back to supplier lot changes rather than booth hardware.",
+    "scope": "plant",
+    "createdBy": "Quality Head",
+    "createdAt": "2025-11-02T09:30:00Z",
+    "source": "seeded"
+  },
+  {
+    "_id": "team-weld-supplier",
+    "text": "FANUC-BRG-A2-9921 (axis-2 bearing kit) has a 4-day inbound lead time from central stores. If open PMs might consume more than 2 kits in a single week, pre-stage an additional kit.",
+    "scope": "plant",
+    "createdBy": "Maintenance Head",
+    "createdAt": "2025-12-11T14:15:00Z",
+    "source": "seeded"
+  },
+  {
+    "_id": "team-shift-handoff-tradition",
+    "text": "Shift leads always confirm any open critical (>=0.85) risks in person to the next shift, not only via the digital handover log. This has caught missed escalations twice this year.",
+    "scope": "plant",
+    "createdBy": "Operations Manager",
+    "createdAt": "2025-08-21T18:00:00Z",
+    "source": "seeded"
+  },
+  {
+    "_id": "team-cost-of-downtime",
+    "text": "Approved cost-of-downtime figures for ROI reporting: BIW lines USD 150k/hr, Paint USD 150k/hr, MACH USD 100k/hr, Final Assembly USD 90k/hr, Logistics USD 35k/hr. Use these unless finance publishes an update.",
+    "scope": "plant",
+    "createdBy": "Finance Controller",
+    "createdAt": "2026-02-01T10:00:00Z",
+    "source": "seeded"
+  },
+  {
+    "_id": "team-agv-priority",
+    "text": "AGV fleet routing gives priority to bearing kit deliveries when a WELD-* risk score exceeds 0.7. This convention is baked into the routing table; new AGV controllers must be onboarded to the same policy.",
+    "scope": "line:BIW-L3",
+    "createdBy": "Logistics Lead",
+    "createdAt": "2026-03-05T11:20:00Z",
+    "source": "seeded"
+  },
+  {
+    "_id": "team-legacy-cnc",
+    "text": "The two legacy CNCs on MACH-L2 (installed pre-2018) exhibit a false-positive acoustic wear signal in the first 30 min after cold start. Ignore acoustic-wear alerts on those two CNCs during their warm-up window.",
+    "scope": "line:MACH-L2",
+    "createdBy": "CNC Specialist",
+    "createdAt": "2025-09-19T07:45:00Z",
+    "source": "seeded"
+  },
+  {
+    "_id": "team-inspection-camera-glare",
+    "text": "Left-rear inspection cameras suffer glare between 14:30 and 15:15 in summer months. Increase the inspection dwell time by 200 ms in that window, or use the polarising filter overlay.",
+    "scope": "line:BIW-L3",
+    "createdBy": "Quality Engineer",
+    "createdAt": "2025-06-30T15:00:00Z",
+    "source": "seeded"
+  }
+]

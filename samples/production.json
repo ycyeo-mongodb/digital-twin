@@ -1,0 +1,25 @@
+[
+  {
+    "_id": "BATCH-EV5-20260605-S2",
+    "model": "Leafy EV5",
+    "shift": "S2",
+    "startedAt": "2026-06-05T14:00:00Z",
+    "plannedUnits": 220,
+    "actualUnits": 197,
+    "line": "FA-L1",
+    "vinRange": ["1NS4EV5A0RP012300", "1NS4EV5A0RP012519"],
+    "qualityFlags": ["paint_orange_peel_uptick"],
+    "linkedEvents": ["EVT-2026-06-05-00193"]
+  },
+  {
+    "_id": "BATCH-EV5-20260605-S1",
+    "model": "Leafy EV5",
+    "shift": "S1",
+    "startedAt": "2026-06-05T06:00:00Z",
+    "plannedUnits": 230,
+    "actualUnits": 228,
+    "line": "FA-L1",
+    "vinRange": ["1NS4EV5A0RP012070", "1NS4EV5A0RP012299"],
+    "qualityFlags": []
+  }
+]

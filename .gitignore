@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+
+# Environment / secrets
+.env
+*.env
+!*.env.example
+
+# Logs & runtime
+*.log
+*.pid
+logs/
+
+# OS
+.DS_Store

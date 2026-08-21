@@ -1,0 +1,102 @@
+[
+  {
+    "_id": "proc-weld-axis2-bearing",
+    "name": "weld-axis2-bearing-preemptive-swap",
+    "trigger": "FANUC welding robot shows axis-2 vibration slope > 0.03 mm/s per shift sustained for 5+ days, or predictedRisk on the twin >= 0.65 with topFactor = axis2_vibration_drift",
+    "steps": [
+      "Open a preventive work order against the affected WELD-* twin",
+      "Reserve part FANUC-BRG-A2-9921 (axis-2 bearing kit) from central stores",
+      "Schedule the swap for the next planned changeover window (~45 min downtime)",
+      "Notify the maintenance lead on the affected line",
+      "After swap, reset the axis-2 vibration baseline in the twin and run a 30-cycle acceptance test"
+    ],
+    "appliesTo": ["welding_robot"],
+    "source": "seeded",
+    "usageCount": 4
+  },
+  {
+    "_id": "proc-paint-temp-drift",
+    "name": "paintbooth-inlet-temp-drift-response",
+    "trigger": "Paint booth inlet temperature deviates from setpoint by more than 3 C for 10+ minutes",
+    "steps": [
+      "Snap a 15-minute telemetry window of the affected booth for the shift log",
+      "Adjust setpoint back within tolerance and confirm damper actuator response",
+      "Flag the last 40 vehicles processed for downstream visual inspection (orange-peel risk)",
+      "Notify the quality lead and PaintBooth-* twin owner",
+      "If drift recurs within 24h, escalate to booth thermal calibration"
+    ],
+    "appliesTo": ["paint_booth"],
+    "source": "seeded",
+    "usageCount": 3
+  },
+  {
+    "_id": "proc-conveyor-overcurrent",
+    "name": "conveyor-overcurrent-trip-response",
+    "trigger": "Conveyor motor start-current exceeds 1.4x baseline for 3 consecutive days OR overload trip code E-OL-201 is raised",
+    "steps": [
+      "Isolate the affected conveyor section and confirm no operator is on the line",
+      "Inspect and lubricate the drive chain and idlers overnight",
+      "Reduce the acceleration ramp by 20% and re-baseline start-current",
+      "Open a corrective WO and attach the last 24h current trend as evidence",
+      "If the trip recurs within 48h, replace the motor contactor"
+    ],
+    "appliesTo": ["conveyor"],
+    "source": "seeded",
+    "usageCount": 2
+  },
+  {
+    "_id": "proc-cnc-tool-wear",
+    "name": "cnc-tool-wear-insert-swap",
+    "trigger": "CNC acoustic wear index crosses model threshold, or surface finish Ra rises above 1.6 um for 20+ consecutive parts",
+    "steps": [
+      "Complete the current part cycle to avoid a mid-cut abort",
+      "Swap the wearing insert during the next scheduled break",
+      "Log the insert serial and cycle count against the CNC-* twin history",
+      "Reorder the consumable from stores if inventory drops below 5 units"
+    ],
+    "appliesTo": ["cnc"],
+    "source": "seeded",
+    "usageCount": 1
+  },
+  {
+    "_id": "proc-agv-battery-fade",
+    "name": "agv-battery-fade-swap",
+    "trigger": "AGV battery cycle efficiency dropping >0.6% per week over the last 30 days",
+    "steps": [
+      "Schedule a battery swap during the next low-utilization window",
+      "Reroute heavy loads to peer AGVs while the swap is pending",
+      "Send the removed battery to bench for capacity test and cell balancing",
+      "Recalibrate the AGV's remaining-range model with the new battery baseline"
+    ],
+    "appliesTo": ["agv"],
+    "source": "seeded",
+    "usageCount": 1
+  },
+  {
+    "_id": "proc-inspection-defect-trend",
+    "name": "inspection-defect-upstream-trace",
+    "trigger": "Inspection station defect rate rises by more than 1.5 sigma over a 4-hour window on the same defect code",
+    "steps": [
+      "Correlate the defect code with the top three upstream twins on the same line",
+      "Pull the last 4h of telemetry for each candidate upstream asset",
+      "Rank by anomaly score and open a diagnostic WO on the top match",
+      "Hold the last N vehicles for extra inspection until the trend clears"
+    ],
+    "appliesTo": ["inspection_station"],
+    "source": "seeded",
+    "usageCount": 2
+  },
+  {
+    "_id": "proc-cross-humidity-energy",
+    "name": "energy-spike-humidity-precondition",
+    "trigger": "Facility energy draw spikes correlate with a rising humidity trend on the same shift",
+    "steps": [
+      "Pre-cool paint booth intake air one hour ahead of the next shift start",
+      "Notify facilities so they can pre-stage dehumidifier capacity",
+      "Log an energy-quality event for the shift retrospective"
+    ],
+    "appliesTo": ["paint_booth", "cross-asset"],
+    "source": "seeded",
+    "usageCount": 0
+  }
+]

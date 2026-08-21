@@ -1,0 +1,87 @@
+[
+  {
+    "_id": "EVT-2026-06-05-00184",
+    "ts": "2026-06-05T14:20:01Z",
+    "assetId": "WELD-A12",
+    "line": "BIW-L3",
+    "severity": "high",
+    "kind": "predicted_failure",
+    "summary": "Axis-2 vibration trending toward bearing wear threshold on WELD-A12; predicted failure window 48-96h.",
+    "metrics": { "vibration_axis2_mm_s": 4.8, "slope_mm_s_per_shift": 0.041 },
+    "status": "open",
+    "linkedWorkOrder": "WO-77821"
+  },
+  {
+    "_id": "EVT-2026-06-05-00191",
+    "ts": "2026-06-05T14:21:55Z",
+    "assetId": "CONV-C3",
+    "line": "BIW-L3",
+    "severity": "critical",
+    "kind": "fault",
+    "summary": "Conveyor CONV-C3 tripped on overcurrent (E-OL-201); preceded by 3-day current spike trend on starts.",
+    "metrics": { "drive_temp_c": 71.2, "errorCode": "E-OL-201" },
+    "status": "open",
+    "linkedWorkOrder": null
+  },
+  {
+    "_id": "EVT-2026-06-05-00193",
+    "ts": "2026-06-05T13:55:00Z",
+    "assetId": "PAINT-B2",
+    "line": "PAINT-L1",
+    "severity": "medium",
+    "kind": "anomaly",
+    "summary": "Paint booth PAINT-B2 inlet temperature drifted -3.8C from 23.0C setpoint over 12h; correlated with downstream defect uptick at INSP-S5.",
+    "metrics": { "inlet_temp_c": 19.2, "setpoint_temp_c": 23.0, "drift_celsius": -3.8 },
+    "status": "open",
+    "linkedWorkOrder": null
+  },
+  {
+    "_id": "INC-2025-03-14-A07",
+    "ts": "2025-03-14T03:12:00Z",
+    "assetId": "WELD-A07",
+    "line": "BIW-L3",
+    "severity": "high",
+    "kind": "historical_incident",
+    "summary": "Axis-2 bearing failure on WELD-A07 after gradual vibration climb from 3.2 to 5.4 mm/s over 9 days. Resolved by bearing kit replacement (FANUC-BRG-A2-9921) in 47 minutes. Root cause: bearing wear, exacerbated by missed PM.",
+    "resolution": {
+      "action": "replace_axis2_bearing_kit",
+      "mttrMinutes": 47,
+      "technician": "tech.diaz",
+      "closedAt": "2025-03-14T04:01:00Z"
+    },
+    "status": "closed"
+  },
+  {
+    "_id": "INC-2025-11-02-B2",
+    "ts": "2025-11-02T08:30:00Z",
+    "assetId": "PAINT-B2",
+    "line": "PAINT-L1",
+    "severity": "medium",
+    "kind": "historical_incident",
+    "summary": "Inlet temperature drop of 4.2C caused orange-peel defects on 38 vehicles before detection. Resolved by setpoint adjustment and HVAC damper inspection; 38 vehicles required rework.",
+    "resolution": {
+      "action": "adjust_inlet_temp_setpoint_and_inspect_damper",
+      "mttrMinutes": 35,
+      "technician": "tech.park",
+      "closedAt": "2025-11-02T09:05:00Z",
+      "vehiclesImpacted": 38
+    },
+    "status": "closed"
+  },
+  {
+    "_id": "INC-2024-08-19-C3",
+    "ts": "2024-08-19T22:10:00Z",
+    "assetId": "CONV-C3",
+    "line": "BIW-L3",
+    "severity": "high",
+    "kind": "historical_incident",
+    "summary": "Conveyor CONV-C3 motor overcurrent trip after start-current trend grew 1.5x over 4 days. Cause: dry drive chain plus aggressive acceleration ramp. Resolved with lubrication and ramp parameter change.",
+    "resolution": {
+      "action": "lubricate_drive_chain_and_reduce_accel_ramp",
+      "mttrMinutes": 28,
+      "technician": "tech.lee",
+      "closedAt": "2024-08-19T22:38:00Z"
+    },
+    "status": "closed"
+  }
+]

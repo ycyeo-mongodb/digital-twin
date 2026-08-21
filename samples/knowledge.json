@@ -1,0 +1,63 @@
+[
+  {
+    "_id": "KB-MAN-FANUC-R2000-CH7-p23",
+    "source": "manual",
+    "docId": "MAN-FANUC-R2000",
+    "title": "FANUC R-2000iC Maintenance Manual",
+    "section": "7.4.2 Axis 2 Bearing Replacement",
+    "assetTypes": ["welding_robot"],
+    "text": "When axis-2 vibration exceeds 5.0 mm/s RMS sustained over 8 hours, inspect the bearing assembly P/N FANUC-BRG-A2-9921. Replacement requires removing the J2 reducer cover, supporting the upper arm with the recommended jig, and torquing the new bearing to 92 Nm in a star pattern. Re-mastering of axis 2 is required after replacement. Typical replacement time: 40-50 minutes by a single qualified technician.",
+    "ingestedAt": "2026-05-30T10:00:00Z"
+  },
+  {
+    "_id": "KB-SOP-PAINT-09-p4",
+    "source": "sop",
+    "docId": "SOP-PAINT-09",
+    "title": "Paint Booth Climate Recovery SOP",
+    "section": "Booth Climate Recovery",
+    "assetTypes": ["paint_booth"],
+    "text": "If inlet temperature deviates from setpoint by more than 2.5C for over 10 minutes, the booth supervisor must (1) verify HVAC damper position, (2) check chilled-water valve actuator, (3) adjust setpoint compensation factor by the observed delta, and (4) flag all vehicles painted in the last 60 minutes for the orange-peel inspection protocol. Do not resume normal production until inlet temperature has been within +/-1C of setpoint for 15 consecutive minutes.",
+    "ingestedAt": "2026-05-30T10:00:00Z"
+  },
+  {
+    "_id": "KB-MAN-DAIFUKU-PR3-p18",
+    "source": "manual",
+    "docId": "MAN-DAIFUKU-PR3",
+    "title": "Daifuku PowerRoll PR-3 Service Manual",
+    "section": "5.2 Drive Chain Maintenance",
+    "assetTypes": ["conveyor"],
+    "text": "If motor starting current exceeds 1.4x baseline on three consecutive starts, the drive chain should be inspected and lubricated with Daifuku PR-grade chain lubricant within 24 hours. Sustained operation under these conditions accelerates bearing wear in the gear reducer and risks overcurrent trip (error E-OL-201). Reducing the acceleration ramp from default 1.2 m/s2 to 0.8 m/s2 during diagnosis prevents nuisance trips without affecting throughput materially.",
+    "ingestedAt": "2026-05-30T10:00:00Z"
+  },
+  {
+    "_id": "KB-MAN-DMG-NHX5000-p41",
+    "source": "manual",
+    "docId": "MAN-DMG-NHX5000",
+    "title": "DMG MORI NHX 5000 Operator Manual",
+    "section": "4.1.3 Tool Wear and Replacement",
+    "assetTypes": ["cnc"],
+    "text": "Insert wear is reliably detected by the acoustic-emission sensor when the acoustic index rises above 0.6 sustained for 30 minutes of cutting time. Replace inserts before the index reaches 0.75 to avoid catastrophic tool failure and workpiece scrap. Recommended insert P/N depends on the cutting program; consult the program metadata. Typical replacement time during a planned break is 8-12 minutes.",
+    "ingestedAt": "2026-05-30T10:00:00Z"
+  },
+  {
+    "_id": "KB-SOP-AGV-04-p2",
+    "source": "sop",
+    "docId": "SOP-AGV-04",
+    "title": "AGV Battery Swap Procedure",
+    "section": "Battery Swap Procedure",
+    "assetTypes": ["agv"],
+    "text": "When the battery efficiency index falls below 0.88, schedule a battery swap within 7 days. The swap is performed at the dedicated battery station (Bay L1) and takes approximately 20 minutes including calibration. Continued operation below 0.85 efficiency risks mid-route depletion and unplanned recovery, which can disrupt up to two production lines.",
+    "ingestedAt": "2026-05-30T10:00:00Z"
+  },
+  {
+    "_id": "KB-NOTE-TECH-2026-04-11",
+    "source": "note",
+    "docId": "NOTE-2026-04-11-DIAZ",
+    "title": "Technician note: axis-2 bearing pattern",
+    "section": "Field note",
+    "assetTypes": ["welding_robot"],
+    "text": "Pattern I have seen three times now: axis-2 vibration climbs slowly over a week, then jumps sharply about 4 hours before trip. If we replace the bearing within the slow-climb window we always avoid the trip. The vibration slope is more useful than the absolute value because robots vary in baseline.",
+    "author": "tech.diaz",
+    "ingestedAt": "2026-05-30T10:00:00Z"
+  }
+]
